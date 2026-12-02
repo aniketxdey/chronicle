@@ -16,6 +16,21 @@ An agent usually starts each task with no knowledge of your computer. It doesn't
 
 Chronicle stores everything in `~/.chronicle`, with no account and no telemetry. See [Privacy](#privacy) for what leaves your computer.
 
+## Download the desktop app
+
+On a Mac with Apple Silicon (M1 or later) and macOS 14 or newer, Chronicle is a regular app. It bundles its own Python, so you install nothing else.
+
+1. Download [Chronicle-macos-arm64.dmg](https://github.com/aniketxdey/chronicle/releases/latest/download/Chronicle-macos-arm64.dmg) from the [latest release](https://github.com/aniketxdey/chronicle/releases/latest).
+2. Open the DMG and drag **Chronicle** into **Applications**.
+3. Open Chronicle from Applications. If macOS says it can't verify the developer, go to System Settings › Privacy & Security and press **Open Anyway**.
+4. When asked, turn Chronicle on under **Screen Recording** and **Accessibility**, then quit and reopen it.
+
+The app opens on a short setup, then on Knowledge. Closing the window keeps a recording running. Quit from the menu bar or the Dock to stop Chronicle. The engine writes its log to `~/Library/Logs/Chronicle/engine.log`.
+
+To update, download the new DMG and replace the app in Applications. To remove Chronicle, drag it to the Trash. Your data stays in `~/.chronicle` until you delete that folder.
+
+The app doesn't add the `chronicle` command to your terminal. For the CLI, or on Intel Macs, Linux, and Windows, use the quick start below.
+
 ## Quick start
 
 Chronicle needs Python 3.10 or newer. macOS is the main platform, and Linux (X11) and Windows support is best effort.
@@ -67,7 +82,7 @@ The app runs at `http://127.0.0.1:3030`. `chronicle mcp clients` lists every cli
 | Windows | Nothing extra. Chronicle uses user32 and PowerShell |
 | OCR, optional | `brew install tesseract` or `apt install tesseract-ocr` |
 
-On macOS, the app that runs Chronicle is your terminal or the MCP host, such as Claude Desktop or Cursor. Add it under System Settings › Privacy & Security, then quit and reopen it. Closing its windows isn't enough.
+On macOS, the app that runs Chronicle is Chronicle.app if you use the desktop app. Otherwise it is your terminal or the MCP host, such as Claude Desktop or Cursor. Add it under System Settings › Privacy & Security, then quit and reopen it. Closing its windows isn't enough.
 
 ## How it works
 
@@ -241,6 +256,8 @@ npx @modelcontextprotocol/inspector --cli chronicle mcp --method tools/list
 | `context.py`, `contexts.py`, `workflows.py`, `harness.py` | Context packs, context files, workflows, and harnesses |
 | `mcp_server.py`, `clients.py` | The MCP server and client setup |
 | `main.py`, `web/` | The HTTP server and the app |
+
+To build the desktop app yourself, run `app/mac/scripts/build.sh --release`. It needs Xcode's Command Line Tools and uv, and writes `dist/Chronicle.app` and `dist/Chronicle-macos-arm64.dmg`. Without `--release`, the app runs the engine from this checkout's `.venv`, which is faster for development.
 
 [docs/PUBLISHING.md](https://github.com/aniketxdey/chronicle/blob/main/docs/PUBLISHING.md) describes releases. [bench/PROTOCOL.md](https://github.com/aniketxdey/chronicle/blob/main/bench/PROTOCOL.md) describes the OSWorld evaluation, which hasn't run yet.
 

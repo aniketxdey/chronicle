@@ -47,7 +47,11 @@
 <p class="note">The screens and GIFs on this page show a synthetic sample workday and no real screen data. The GIFs omit the time spent waiting on a model.</p>
 
 <h2 id="quickstart">Quickstart</h2>
-<p>Quickstart loads a synthetic workday, so Chronicle records nothing. You need <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<h3 id="desktop-app">Desktop app</h3>
+<p>On a Mac with Apple Silicon (M1 or later) and macOS 14 or newer, <a href="https://github.com/aniketxdey/chronicle/releases/latest/download/Chronicle-macos-arm64.dmg">download Chronicle-macos-arm64.dmg</a>, drag <strong>Chronicle</strong> into <strong>Applications</strong>, and open it. The app bundles its own Python and starts the engine itself, so the steps below aren't needed. If macOS says it can't verify the developer, press <strong>Open Anyway</strong> under System Settings › Privacy &amp; Security. The engine log is at <code>~/Library/Logs/Chronicle/engine.log</code>.</p>
+<p>The app doesn't add the <code>chronicle</code> command. Install with uv as well if you want the CLI.</p>
+<h3 id="command-line">Command line</h3>
+<p>This path loads a synthetic workday, so Chronicle records nothing. You need <a href="https://docs.astral.sh/uv/">uv</a>.</p>
 <ol>
   <li>Install Chronicle.
 <pre><code>uv tool install --python 3.12 "chronicle-context[graph]"</code></pre></li>
@@ -499,7 +503,7 @@ curl -s -o harness.zip http://127.0.0.1:3030/harnesses/1/export</code></pre>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
   <tr><th>You see</th><th>What to do</th></tr>
-  <tr><td><code>[!!] accessibility</code> from <code>chronicle doctor</code></td><td>Grant Accessibility to the app that runs Chronicle, then quit and reopen that app. Until then, screen text comes from OCR if <code>tesseract</code> is installed</td></tr>
+  <tr><td><code>[!!] accessibility</code> from <code>chronicle doctor</code></td><td>Grant Accessibility to the app that runs Chronicle (Chronicle.app, your terminal, or the MCP host), then quit and reopen that app. Until then, screen text comes from OCR if <code>tesseract</code> is installed</td></tr>
   <tr><td><code>[!!] front window</code> from <code>chronicle doctor</code> on Linux</td><td>Chronicle needs X11, a window manager, and <code>xdotool</code>. Wayland sessions aren't supported. Until this check passes, recordings have 0 frames</td></tr>
   <tr><td>A recording with 0 frames</td><td>A process must capture. <code>chronicle record</code> captures in its own terminal, and <code>--detach</code> needs a running <code>chronicle serve</code>. Make sure that <code>CHRONICLE_DISABLE_CAPTURE</code> isn't set</td></tr>
   <tr><td><code>no model is set up</code></td><td><a href="#models">Add a model</a>. Make sure that <code>CHRONICLE_LLM</code> isn't <code>off</code></td></tr>
@@ -508,6 +512,8 @@ curl -s -o harness.zip http://127.0.0.1:3030/harnesses/1/export</code></pre>
   <tr><td>Your model <code>does not support tools</code>, or workflows fail on a local model</td><td>Use a local model with tool support, or a cloud provider</td></tr>
   <tr><td><code>Screenshots are off: Screen Recording isn't granted</code></td><td>Add the app that runs Chronicle to Screen &amp; System Audio Recording, then quit and reopen that app. Closing its windows isn't enough</td></tr>
   <tr><td><code>needs Full Disk Access</code></td><td>Add the app that runs Chronicle to Full Disk Access, then quit and reopen that app</td></tr>
+  <tr><td>The desktop app says <code>Another Chronicle is already running</code></td><td>A <code>chronicle serve</code> from a terminal holds port 3030. Stop it, then reopen the app so recording runs under the app's permissions</td></tr>
+  <tr><td>The desktop app asks for permissions again after an update</td><td>macOS ties Screen Recording and Accessibility to the app's signature. Turn Chronicle off and on again under System Settings › Privacy &amp; Security, then reopen it</td></tr>
   <tr><td><code>401</code> from the API</td><td><code>CHRONICLE_TOKEN</code> is set. Send it as <code>Authorization: Bearer</code></td></tr>
   <tr><td>An agent doesn't see Chronicle</td><td>Restart the client, then inspect its MCP list. <code>chronicle mcp config</code> prints the expected entry</td></tr>
 </table>

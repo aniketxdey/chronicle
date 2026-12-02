@@ -34,7 +34,8 @@
     <p>Download today.</p>
   </div>
   <div class="cta">
-    <a class="btn primary" href="install.html">Install</a>
+    <a class="btn primary" href="https://github.com/aniketxdey/chronicle/releases/latest/download/Chronicle-macos-arm64.dmg">Download for Mac</a>
+    <a class="btn" href="install.html">Other ways to install</a>
     <a class="btn" href="docs.html">Documentation</a>
   </div>
   <figure class="demo"><img src="assets/gifs/harness.gif?v=5" alt="Designing a new harness in Chronicle: naming it, choosing AI tools, recordings, contexts, and workflows, then opening it in the editor" loading="lazy"></figure>
@@ -48,11 +49,11 @@
 <p class="caption">Everything shown is a synthetic sample workday, with no real screen data. Time spent waiting on the model is cut.</p>
 
 <h2>Try it in a minute</h2>
-<p>You need <a href="https://docs.astral.sh/uv/">uv</a>. The sample workday lets you explore everything before recording anything.</p>
+<p>On a Mac with Apple Silicon, <a href="https://github.com/aniketxdey/chronicle/releases/latest/download/Chronicle-macos-arm64.dmg">download the app</a>, drag it into Applications, and open it. It bundles everything it needs. Elsewhere, install it with <a href="https://docs.astral.sh/uv/">uv</a>. The sample workday lets you explore everything before recording anything.</p>
 <pre><code>uv tool install --python 3.12 "chronicle-context[graph]"
 chronicle demo
 chronicle serve</code></pre>
-<p>Then open <code>http://127.0.0.1:3030</code>. <a href="docs.html#quickstart">The quickstart</a> walks through the rest.</p>
+<p>Then open <code>http://127.0.0.1:3030</code>. <a href="install.html">Install</a> has the details, and <a href="docs.html#quickstart">the quickstart</a> walks through the rest.</p>
 
 <h2>Your data stays yours</h2>
 <p>Everything lives in one local folder, with no account and no telemetry. Data leaves your machine only through tools you connect: an agent receives the tool results it asks for, and the model you choose receives window titles, URLs, and redacted screen text. A local model keeps all of that on your computer. The full policy is in <a href="https://github.com/aniketxdey/chronicle/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>

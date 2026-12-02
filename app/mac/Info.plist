@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>Chronicle</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.chronicle.mac</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Chronicle</string>
+	<key>CFBundleDisplayName</key>
+	<string>Chronicle</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Chronicle records your screen while a recording is running, so agents can learn from your work. Keystrokes are never recorded.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Chronicle reads the current browser tab's address while a recording is running.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Chronicle is MIT licensed.</string>
+	<key>ChronicleEngineEnv</key>
+	<dict><!--ENGINE_ENV--></dict>
+</dict>
+</plist>

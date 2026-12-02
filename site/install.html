@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Chronicle</title>
-<meta name="description" content="Install Chronicle with uv and open the app.">
+<meta name="description" content="Download the Chronicle desktop app for Mac, or install it with uv.">
 <meta property="og:title" content="Install | Chronicle">
-<meta property="og:description" content="Install Chronicle with uv and open the app.">
+<meta property="og:description" content="Download the Chronicle desktop app for Mac, or install it with uv.">
 <meta property="og:image" content="https://aniketxdey.github.io/chronicle/assets/headline.png">
 <link rel="icon" href="assets/icon.png?v=5">
 <link rel="stylesheet" href="style.css?v=12">
@@ -27,27 +27,41 @@
 <div class="os-switch" role="group" aria-label="Operating system">
   <button type="button" data-set="mac">macOS</button><button type="button" data-set="linux">Linux</button><button type="button" data-set="win">Windows</button>
 </div>
+<div data-os="mac">
+<h2>Desktop app</h2>
+<p>For a Mac with Apple Silicon (M1 or later) and macOS 14 or newer. The app bundles its own Python, so you install nothing else.</p>
+<p><a class="btn primary" href="https://github.com/aniketxdey/chronicle/releases/latest/download/Chronicle-macos-arm64.dmg">Download for Mac</a></p>
+<ol>
+  <li>Open <code>Chronicle-macos-arm64.dmg</code> and drag <strong>Chronicle</strong> into <strong>Applications</strong>.</li>
+  <li>Open Chronicle from Applications. If macOS says it can't verify the developer, go to System Settings › Privacy &amp; Security and press <strong>Open Anyway</strong>.</li>
+  <li>When asked, turn Chronicle on under <strong>Screen Recording</strong> and <strong>Accessibility</strong>, then quit and reopen it.</li>
+</ol>
+<p>Closing the window keeps a recording running. Quit from the menu bar or the Dock to stop Chronicle. Every version is on the <a href="https://github.com/aniketxdey/chronicle/releases/latest">releases page</a>.</p>
+<h2>Command line</h2>
+<p>Use this on an Intel Mac, or if you want the <code>chronicle</code> command and MCP setup from your terminal.</p>
+</div>
 <pre data-os="mac linux"><code>curl -LsSf https://astral.sh/uv/install.sh | sh
 uv tool install --python 3.12 "chronicle-context[graph]"
 chronicle serve</code></pre>
 <pre data-os="win"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 uv tool install --python 3.12 "chronicle-context[graph]"
 chronicle serve</code></pre>
-<p>Open <code>http://127.0.0.1:3030</code>. Chronicle needs Python 3.10 or newer.</p>
+<p>Open <code>http://127.0.0.1:3030</code>. The command line install needs Python 3.10 or newer. The desktop app is Mac only for now.</p>
 
 <h2>Before you record</h2>
-<p data-os="mac">Give whatever runs Chronicle (your terminal, for example) <strong>Screen Recording</strong> and <strong>Accessibility</strong> under System Settings › Privacy &amp; Security.</p>
+<p data-os="mac">The desktop app asks for <strong>Screen Recording</strong> and <strong>Accessibility</strong> on first launch. With the command line install, give them to whatever runs Chronicle, such as your terminal, under System Settings › Privacy &amp; Security.</p>
 <p data-os="linux">Capture needs X11 and is best effort. Install what you want recorded: <code>sudo apt install xdotool x11-utils scrot xclip xprintidle tesseract-ocr</code>.</p>
 <p data-os="win">Capture is best effort and needs no setup. For screen text, install <a href="https://tesseract-ocr.github.io/tessdoc/Installation.html">Tesseract</a> and put it on your <code>PATH</code>.</p>
-<p>Then run <code>chronicle doctor</code> to see what this machine can capture.</p>
+<p>With the command line install, run <code>chronicle doctor</code> to see what this machine can capture.</p>
 
 <h2>Next</h2>
 <p><a href="docs.html#quickstart">Follow the quickstart</a>, <a href="docs.html#models">set up a model</a>, or <a href="docs.html#connect">connect an agent</a>.</p>
 
 <h2>Update or remove</h2>
+<p data-os="mac">For the desktop app, download the new DMG and replace the app in Applications. To remove it, drag it to the Trash.</p>
 <pre><code>uv tool upgrade chronicle-context
 uv tool uninstall chronicle-context</code></pre>
-<p>Uninstalling keeps your data in <code>~/.chronicle</code>. Delete that folder to remove it.</p>
+<p>Removing Chronicle keeps your data in <code>~/.chronicle</code>. Delete that folder to remove it.</p>
 </main>
 <footer><div>Chronicle is MIT licensed. Built by <a href="https://github.com/aniketxdey">Aniket Dey</a>. <a href="https://github.com/aniketxdey/chronicle/issues">Report an issue</a>.</div></footer>
 <script src="site.js?v=6"></script>

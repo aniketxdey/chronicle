@@ -10,3 +10,4 @@ dist/
 .env.*
 .worktrees/
 bench/runs/
+app/mac/.build/

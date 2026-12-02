@@ -5,6 +5,7 @@ Chronicle ships as one PyPI package, `chronicle-context`, and every listing poin
 | Channel | What users get | Files in this repo |
 | --- | --- | --- |
 | PyPI | `uvx chronicle-context mcp`, `pip install chronicle-context` | `pyproject.toml` |
+| GitHub release (desktop app) | `Chronicle-macos-arm64.dmg`, with Python and the engine bundled | `app/mac/` |
 | MCP Registry | Discovery in clients that read the registry (VS Code, Copilot, Windows, aggregators) | `server.json`, `mcp-name` line in `README.md` |
 | Claude directory and plugin marketplace | One-click install in Claude Desktop, Cowork, and Claude Code | `.claude-plugin/marketplace.json`, `plugins/chronicle/` |
 | Gemini CLI extension gallery | `gemini extensions install https://github.com/aniketxdey/chronicle` | `gemini-extension.json`, `GEMINI.md` |
@@ -20,17 +21,26 @@ Chronicle ships as one PyPI package, `chronicle-context`, and every listing poin
    ```
 2. **PyPI trusted publishing.** On pypi.org, go to Account › Publishing › Add a pending publisher. Use project `chronicle-context`, owner `aniketxdey`, repo `chronicle`, workflow `release.yml`, environment `pypi`. In the GitHub repo, go to Settings › Environments and create an environment named `pypi`. No API token is needed.
 3. **MCP Registry.** No setup is needed. The release workflow logs in with GitHub OIDC, which owns the `io.github.aniketxdey/*` namespace.
-4. **Repo topics.** Add `gemini-cli-extension`, `mcp`, `mcp-server`, `claude-plugin`, and `computer-use` under About › Topics. The first one is what puts Chronicle in the Gemini gallery.
+4. **Signing the desktop app (optional).** Without these secrets the release workflow signs the app ad hoc. Users then press **Open Anyway** on first launch and grant Screen Recording and Accessibility again after each update, because macOS ties those grants to the signature. With an Apple Developer Program membership, add these repository secrets so the workflow signs with Developer ID and notarizes:
+
+   | Secret | Value |
+   | --- | --- |
+   | `MACOS_CERT_P12` | A Developer ID Application certificate and key exported as .p12, then `base64 -i cert.p12` |
+   | `MACOS_CERT_PASSWORD` | The .p12 export password |
+   | `APPLE_ID` | The Apple ID of the developer account |
+   | `APPLE_TEAM_ID` | The 10-character team ID |
+   | `APPLE_APP_PASSWORD` | An app-specific password from account.apple.com |
+5. **Repo topics.** Add `gemini-cli-extension`, `mcp`, `mcp-server`, `claude-plugin`, and `computer-use` under About › Topics. The first one is what puts Chronicle in the Gemini gallery.
 
 ## Each release
 
 1. Set the same version in `pyproject.toml`, `chronicle/__init__.py`, `server.json` (twice), `plugins/chronicle/.claude-plugin/plugin.json`, and `gemini-extension.json`. `tests/test_packaging.py` fails if they differ.
 2. Run `pytest`, commit, then tag and push:
    ```bash
-   git tag v0.3.0 && git push origin v0.3.0
+   git tag v0.3.1 && git push origin v0.3.1
    ```
-3. `.github/workflows/release.yml` runs the tests, builds, publishes to PyPI, waits for PyPI to serve the version, publishes `server.json` to the MCP Registry, and creates a GitHub release.
-4. Check `uvx chronicle-context@0.3.0 --help` and `curl "https://registry.modelcontextprotocol.io/v0/servers?search=chronicle"`.
+3. `.github/workflows/release.yml` runs the tests, builds, publishes to PyPI, waits for PyPI to serve the version, and publishes `server.json` to the MCP Registry. In parallel it builds the desktop app with `app/mac/scripts/build.sh --release`. It then creates a GitHub release with the wheel, the sdist, and `Chronicle-macos-arm64.dmg`. The website and README link to `releases/latest/download/Chronicle-macos-arm64.dmg`, so the file name must not change.
+4. Download the DMG from the release, install it on a second Mac account if you can, and check that it opens to the app. Check `uvx chronicle-context@0.3.1 --help` and `curl "https://registry.modelcontextprotocol.io/v0/servers?search=chronicle"`.
 
 To publish by hand instead: run `uv build && uv publish`, then `brew install mcp-publisher && mcp-publisher login github && mcp-publisher publish`.
 

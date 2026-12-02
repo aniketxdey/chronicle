@@ -329,6 +329,10 @@ def ax_helper(build: str = "background") -> tuple[list[str], dict] | None:
     if sys.platform != "darwin":
         return None
     info: dict = {}
+    # Chronicle.app ships a prebuilt helper, so the desktop app never needs swiftc.
+    bundled = os.environ.get("CHRONICLE_AX_HELPER")
+    if bundled and os.access(bundled, os.X_OK):
+        return [bundled], {"helper": "swift"}
     if not _swift_fresh() and build != "never" and _can_compile():
         if build == "wait":
             info = compile_ax_helper()

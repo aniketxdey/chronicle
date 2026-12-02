@@ -28,6 +28,45 @@ jobs:
           name: dist
           path: dist/
 
+  mac-app:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      # Optional: with these secrets set, the app is signed with Developer ID and notarized, so it opens without
+      # a Gatekeeper warning. Without them it is signed ad hoc.
+      - name: Import signing certificate
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          if [ -z "$MACOS_CERT_P12" ]; then echo "SIGN_ARGS=--sign -" >> "$GITHUB_ENV"; exit 0; fi
+          keychain="$RUNNER_TEMP/build.keychain-db"
+          security create-keychain -p ci "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p ci "$keychain"
+          echo "$MACOS_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          identity=$(security find-identity -v -p codesigning "$keychain" | grep -oE '"Developer ID Application: [^"]*"' | head -1 | tr -d '"')
+          xcrun notarytool store-credentials chronicle --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD"
+          echo "SIGN_ARGS=--sign \"$identity\" --notarize chronicle" >> "$GITHUB_ENV"
+      - name: Build Chronicle.app and DMG
+        run: eval app/mac/scripts/build.sh --release $SIGN_ARGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-app
+          path: |
+            dist/*.dmg
+            dist/*.dmg.sha256
+
   pypi:
     needs: build
     runs-on: ubuntu-latest
@@ -63,7 +102,7 @@ jobs:
       - run: ./mcp-publisher publish
 
   github-release:
-    needs: pypi
+    needs: [pypi, mac-app]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -71,6 +110,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: dist
+          path: dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-app
           path: dist/
       - uses: softprops/action-gh-release@v2
         with:
